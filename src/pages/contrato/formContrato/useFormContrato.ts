@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import useResponsavel from "@/pages/responsavel/useResponsavel";
 import { useApiContrato } from '@/hooks/api';
+import useAluno from "@/pages/aluno/useAluno";
 
 export default function useFormContrato() {
   const {
@@ -31,6 +32,11 @@ export default function useFormContrato() {
     action: { },
     data: { listResponsavel },
   } = useResponsavel();
+
+  const {
+    action: {},
+    data: { listarAluno  },
+  } = useAluno();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
@@ -79,13 +85,13 @@ export default function useFormContrato() {
         return;
       }
 
-      console.log(response);
-      reset({
-        ...response.data,
-        valorContratual: response.data.valorContratual ? String(response.data.valorContratual) : '',
-        dataInicial: response.data.dataInicial ? new Date(response.data.dataInicial) : undefined,
-        dataFinal: response.data.dataFinal ? new Date(response.data.dataFinal) : undefined,
-      });
+      
+      // reset({
+      //   ...response.data,
+      //   valorContratual: response.data.valorContratual ? String(response.data.valorContratual) : '',
+      //   dataInicial: response.data.dataInicial ? new Date(response.data.dataInicial) : undefined,
+      //   dataFinal: response.data.dataFinal ? new Date(response.data.dataFinal) : undefined,
+      // });
 
     } catch (error) {
       showToast("Erro ao carregar os dados!", "error");
@@ -132,6 +138,7 @@ export default function useFormContrato() {
       isSubmitting,
       loading,
       listResponsavel,
+      listarAluno,
     },
   };
 }

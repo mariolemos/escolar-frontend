@@ -3,6 +3,7 @@ import useAluno from "./useAluno";
 import AddIcon from "@mui/icons-material/Add";
 import { IAlunoResponse } from "@/hooks/api/aluno/useApiAluno";
 import DrawerComponet from "@/layout/componets/Drawer";
+import ContatosForm from "@/layout/componets/ContatosForm";
 
 export default function Aluno() {
   const {
@@ -11,7 +12,7 @@ export default function Aluno() {
   } = useAluno();
 
   return (
-    <>
+    <>      
       <DataTable
         resource="ALUNO"
         titulo="Lista de Alunos"

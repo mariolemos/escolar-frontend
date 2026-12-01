@@ -17,6 +17,7 @@ export default function formContrato() {
       isSubmitting,
       loading,
       listResponsavel,
+      listarAluno,
     },
   } = useFormContrato();
 
@@ -36,7 +37,7 @@ export default function formContrato() {
           }}
         >
           <TextField
-            sx={{ width: "35%", m: 1, display: "flex" }}
+            sx={{ width: "26%", m: 1, display: "flex" }}
             error={!!errors.responsavelId}
             helperText={errors.responsavelId?.message}
             id="outlined-error"
@@ -69,18 +70,42 @@ export default function formContrato() {
                 </option>
               ))}
           </TextField>
-          <Box sx={{ width: "20%", m: 1, display: "flex" }}>
-            {/* <TextField                  
-                  error={!!errors.valorContratual}
-                  helperText={errors.valorContratual?.message}
-                  id="outlined-error-helper-text"
-                  label="Valor Contratado"
-                  placeholder="000.000.000,00"
-                  fullWidth                 
-                  focused={true}
-                  {...register("valorContratual")}
-                /> */}
-
+          <TextField
+            sx={{ width: "26%", m: 1, display: "flex" }}
+            error={!!errors.alunoId}
+            helperText={errors.alunoId?.message}
+            id="outlined-error"
+            label="Aluno"
+            defaultValue=""
+            fullWidth
+            focused={true}
+            slotProps={{
+              inputLabel: { shrink: true },
+              select: {
+                native: true,
+              },
+            }}
+            select
+            {...register("alunoId")}
+          >
+            <option key="" value="">
+              Selecione um Aluno
+            </option>
+            {listarAluno &&
+              listarAluno.map((option) => (
+                <option
+                  key={option.id}
+                  value={option.id}
+                  selected={
+                    String(option.id) === String(watch("alunoId"))
+                  }
+                >
+                  {option.nome}
+                </option>
+              ))}
+          </TextField>
+          <Box sx={{ width: "12%", m: 1, display: "flex" }}>          
+            
             <Controller
               name="valorContratual"
               control={control}
@@ -101,7 +126,7 @@ export default function formContrato() {
             />
           </Box>
 
-          <Box sx={{ width: "12%", m: 1, display: "flex" }}>
+          <Box sx={{ width: "9%", m: 1, display: "flex" }}>
             <Controller
               name="dataInicial"
               control={control}
@@ -118,7 +143,7 @@ export default function formContrato() {
               )}
             />
           </Box>
-          <Box sx={{ width: "12%", m: 1, display: "flex" }}>
+          <Box sx={{ width: "9%", m: 1, display: "flex" }}>
             <Controller
               name="dataFinal"
               control={control}
@@ -135,7 +160,7 @@ export default function formContrato() {
               )}
             />
           </Box>
-          <Box sx={{ width: "12%", m: 1, display: "flex" }}>
+          <Box sx={{ width: "9%", m: 1, display: "flex" }}>
             <Controller
               name="diaPagamento"
               control={control}
@@ -146,7 +171,7 @@ export default function formContrato() {
                   error={!!errors.diaPagamento}
                   helperText={errors.diaPagamento?.message}
                   id="outlined-error"
-                  label="Dia Pagamento"
+                  label="Dia Pgto"
                   fullWidth
                   focused={true}                  
                 />

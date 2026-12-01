@@ -64,6 +64,11 @@ const useContrato = () => {
     console.log("status", t.id);
   };
 
+  const ordenar: any = (resp: IContratoResponse[]) => {
+      return resp.sort((a, b) => a.nomeResponsavel.localeCompare(b.nomeResponsavel));        
+    };
+  
+
   const buscarContrato = async () => {
 
     const response = await list();
@@ -73,13 +78,13 @@ const useContrato = () => {
     }
 
 
-    setListContrato(response?.data.map((contrato: IContratoResponse) => ({
+    setListContrato(ordenar(response?.data.map((contrato: IContratoResponse) => ({
       ...contrato,
       valorContratual: formatToCurrency(contrato.valorContratual),
       dataInicial: convertData(contrato.dataInicial ?? ''),
       dataFinal: convertData(contrato.dataFinal ?? ''),
       valorMensal: formatToCurrency(contrato.valorMensal)
-    })));
+    }))));
   };
 
   return {

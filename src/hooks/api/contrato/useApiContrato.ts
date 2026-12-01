@@ -5,6 +5,8 @@ const base = 'contrato';
 
 export interface IContratoResponse {
   id?: number;
+  nomeResponsavel: string;
+  nomeAluno: string;
   valorContratual: number;
   dataInicial?: string;
   dataFinal?: string;
@@ -15,6 +17,8 @@ export interface IContratoResponse {
 }
 
 export interface IContratoRequest {
+  nomeResponsavel: string;
+  nomeAluno: string;
   valorContratual: number;
   dataInicial?: string | Date;
   dataFinal?: string | Date;

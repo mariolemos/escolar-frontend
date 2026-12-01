@@ -38,8 +38,12 @@ export const contratoFormSchema = z
       .string()
       .min(1, "Responsavel é obrigatório")
       .max(3, "Respponsavel deve ter no máximo 3 caracteres"),
-
-    ativo: z.boolean(),
+    alunoId: z
+      .string()
+      .min(1, "Aluno é obrigatório")
+      .max(3, "Aluno deve ter no máximo 3 caracteres"),
+    ativo: z
+    .boolean(),
   })
   .refine((dados: any) => {
     if (!dados.dataInicial || !dados.dataFinal) return true;
@@ -55,7 +59,8 @@ export const contratoFormDefaultValues: ContratoFormSchema = {
   valorContratual: '',
   dataInicial: new Date(),
   dataFinal: new Date(),
-  diaPagamento: 0,
+  diaPagamento: "0",
   responsavelId: "",
+  alunoId: "",
   ativo: true,
 };

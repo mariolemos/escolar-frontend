@@ -1,11 +1,16 @@
 import useApiAluno, { IAlunoResponse } from "@/hooks/api/aluno/useApiAluno";
-import useApiMensalidade, { IMensalidadeResponse } from "@/hooks/api/mensalidade/useApiMensalidade";
+import useApiMensalidade, {
+  IMensalidadeResponse,
+} from "@/hooks/api/mensalidade/useApiMensalidade";
+import { formatToCurrency } from "@/utils/formatMoeda";
 import { Label } from "@mui/icons-material";
 import router from "next/router";
 import { useEffect, useState } from "react";
 
 const useMensalidade = () => {
-  const [listarMensalidade, setListarMensalidade] = useState<IMensalidadeResponse[]>([]);
+  const [listarMensalidade, setListarMensalidade] = useState<
+    IMensalidadeResponse[]
+  >([]);
   const [load, setLoad] = useState(false);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -13,10 +18,11 @@ const useMensalidade = () => {
 
   const columns = [
     { key: "id", label: "Id" },
-    { key: "alunos", label: "Aluno" },      
+    { key: "alunos", label: "Aluno" },
     { key: "valorMensal", label: "Valor Mensal" },
-    { key: "situacao", label: "Sitaução"},
-    { key: "vencimento", label: "Vencimento" },    
+    { key: "situacao", label: "Sitaução" },
+    { key: "mes", label: "Mês" },
+    { key: "vencimento", label: "Vencimento" },
   ];
 
   useEffect(() => {
@@ -33,10 +39,12 @@ const useMensalidade = () => {
   };
 
   const convertData = (dataConvert: string) => {
-    const dataBrasileira = new Date(dataConvert).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
-    return dataBrasileira
+    const dataBrasileira = new Date(dataConvert).toLocaleDateString("pt-BR", {
+      timeZone: "UTC",
+    });
+    return dataBrasileira;
     console.log(dataBrasileira);
-  }
+  };
 
   /**
    *
@@ -70,20 +78,26 @@ const useMensalidade = () => {
     console.log("status", t);
   };
   const ordenar: any = (resp: IMensalidadeResponse[]) => {
-    return resp.sort((a, b) => a.mes.localeCompare(b.mes));
+    return resp.sort((a, b) => a.vencimento.localeCompare(b.alunos));
   };
+
+  // const filtrar: any = (resp: IMensalidadeResponse[]) => {
+  //   return resp.map((a) => a.situacao === "PENDENTE");
+  // };
 
   const buscarMensalidade = async () => {
     try {
       setLoad(true);
-      const response = await list();
-      console.log("****" , response);
-      if (response && response.success) {
-        
-        setListarMensalidade(response?.data.map((mensalidade: IMensalidadeResponse) => ({
-          ...mensalidade,
-         vencimento: convertData(mensalidade.vencimento ?? '')         
-        })));        
+      const response = await list();      
+      if (response && response.success) {     
+        setListarMensalidade(ordenar(
+          response?.data.map((mensalidade: IMensalidadeResponse) => ({
+            ...mensalidade,
+            vencimento: convertData(mensalidade.vencimento ?? ""),
+            valorMensal: formatToCurrency(mensalidade.valorMensal),
+          })))
+          // })).filter((a) => a.situacao === "PENDENTE" && a.alunos))
+        );
       }
     } catch (e) {
       console.log(e);

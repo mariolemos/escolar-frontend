@@ -7,8 +7,7 @@ export const mensalidadeFormSchema = z.object({
   alunos: z
     .string()
     .min(1, "Nome é obrigatório")
-    .max(50, "Nome deve ter no máximo 100 caracteres"),
-    
+    .max(50, "Nome deve ter no máximo 100 caracteres"),    
   turno: z
     .string()
     .min(1, "Turno deve ser informado")

@@ -97,14 +97,14 @@ export function DataTable<T extends object>({ columns, data, className, titulo =
 						</TableHead>
 						<TableBody>
 							{data.length === 0 ? (
-								<TableRow style={{ height: '60vh' }}>
+								<TableRow style={{ }}>
 									<TableCell colSpan={columns.length} align="center" style={{ height: '60vh', verticalAlign: 'middle' }}>
 										Nenhum dado encontrado
 									</TableCell>
 								</TableRow>
 							) : (
 								data.map((row: T, idx) => (
-									<TableRow key={idx}>
+									<TableRow key={idx} sx={{height: '5vh', padding: '15px',}}>
 										{columns.map((col) => (
 											<TableCell key={String(col.key)}>
 												{col.render ? col.render((row as any)[col.key], row) : String((row as any)[col.key])}
