@@ -10,25 +10,28 @@ export interface IMensalidadeResponse {
     alunos: string;
     formaPagamento: string;    
     valorMensal: number;   
-    situacao: string;
-    responsavelId: string;
-    colegioId: string;
+    situacao: string;      
     ativo: boolean;
-    vencimento: string;
+    vencimento: Date;
     mes: string;
-    
+    ano: string;
+    valorDesconto: number;
+    valorJuros: number; 
+    dataPagamento: Date       
 }
 
 export interface IMensalidadeRequest {
     alunos: string;
     formaPagamento: string;    
     valorMensal: number;   
-    situacao: string;
-    responsavelId: string;
-    colegioId: string;
+    situacao: string;      
     ativo: boolean ;
-    vencimento?: string; 
-    mes: string;  
+    vencimento: Date; 
+    mes: string;
+    ano: string;
+    valorDesconto: number;
+    valorJuros: number;
+    dataPagamento: Date;  
 }
 
 export const useApiMensalidade = () => {

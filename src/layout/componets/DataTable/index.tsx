@@ -47,7 +47,7 @@ export function DataTable<T extends object>({ columns, data, className, titulo =
 		}
 	} = useDataTable<T>(
 		{ action }
-	);
+	);		
 
 	return (
 		<Container maxWidth={'xl'}>
@@ -111,7 +111,13 @@ export function DataTable<T extends object>({ columns, data, className, titulo =
 											</TableCell>
 										))}
 										{action && (hasPermission(resource, 'UPDATE') || hasPermission(resource, 'DELETE')) && (
-											<TableCell>
+											<TableCell>																																		
+												{action.edit && hasPermission(resource, 'UPDATE') && (
+													<Button nome='Pagar' disabled={action.edit.disabled?.(row)} onClick={() => action?.edit?.onChange(row)}><Edit fontSize="small" /></Button>
+												)}
+												{action.edit && hasPermission(resource, 'UPDATE') && (
+													<Button nome='Abonar' disabled={action.edit.disabled?.(row)} onClick={() => action?.edit?.onChange(row)}><Edit fontSize="small" /></Button>
+												)}
 												{action.edit && hasPermission(resource, 'UPDATE') && (
 													<Button_M disabled={action.edit.disabled?.(row)} size="small" color="primary" onClick={() => action?.edit?.onChange(row)}><Edit fontSize="small" /></Button_M>
 												)}

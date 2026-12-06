@@ -59,6 +59,22 @@ const useMensalidade = () => {
     });
   };
 
+  const pagar = (t: IMensalidadeResponse) => {
+    console.log("pagar", t);
+    router.push({
+      pathname: `/mensalidade/formMensalidade`,
+      query: { id: t.id },
+    });
+  };
+
+  const abonar = (t: IMensalidadeResponse) => {
+    console.log("abonar", t);
+    router.push({
+      pathname: `/mensalidade/formMensalidade`,
+      query: { id: t.id },
+    });
+  };
+
   /**
    * @param t
    * Logica para ir na API fazer a ação de mudar o status, no exemplo estou apenas invertendo o valor de ativo para simular a mudança de status
@@ -93,7 +109,7 @@ const useMensalidade = () => {
         setListarMensalidade(ordenar(
           response?.data.map((mensalidade: IMensalidadeResponse) => ({
             ...mensalidade,
-            vencimento: convertData(mensalidade.vencimento ?? ""),
+            // vencimento: convertData(mensalidade.vencimento ?? ""),
             valorMensal: formatToCurrency(mensalidade.valorMensal),
           })))
           // })).filter((a) => a.situacao === "PENDENTE" && a.alunos))
@@ -108,6 +124,8 @@ const useMensalidade = () => {
 
   return {
     action: {
+      pagar,
+      abonar,
       edit,
       status,
       del,

@@ -4,15 +4,16 @@ import { IAlunoResponse } from "@/hooks/api/aluno/useApiAluno";
 import DrawerComponet from "@/layout/componets/Drawer";
 import useMensalidade from "./useMensalidade";
 import { IMensalidadeResponse } from "@/hooks/api/mensalidade/useApiMensalidade";
+import FixedContainer from "@/layout/componets/RenderMensal/renderMensal";
 
 export default function Mensalidade() {
   const {
-    action: { del, edit, status },
+    action: { del, edit, status, pagar, abonar },
     data: { listarMensalidade, columns, loading },
   } = useMensalidade();
 
   return (
-    <>
+    <>  
       <DataTable
         resource="MENSALIDADE"
         titulo="Lista de Mensalidades"
@@ -23,10 +24,16 @@ export default function Mensalidade() {
           {            
             nome: "novo",
             icon: <AddIcon sx={{ marginRight: 1 }} />,
-            redirect: "/mensalidade/formMensalidade",
+            redirect: "",
           }
         }
         action={{
+          pagar: {
+            onChange: (t: IMensalidadeResponse) => pagar(t),
+          },
+          abonar: {
+            onChange: (t: IMensalidadeResponse) => abonar(t),
+          },
           edit: {
             onChange: (t: IMensalidadeResponse) => edit(t),
           },

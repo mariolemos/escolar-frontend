@@ -58,19 +58,7 @@ export const useMensalidadeForm = () => {
             console.log("ID do exemplo para edição:", query.id);
             buscar(String(query.id));
         }
-    }, [query.id]);
-
-    // Função para garantir que nascimento seja Date
-    // const parseNascimento = (data: MensalidadeFormSchema) => {
-    //     return {
-    //         ...data,
-    //         dataNascimento: data.dataNascimento
-    //             ? data.dataNascimento instanceof Date
-    //                 ? data.dataNascimento
-    //                 : new Date(data.dataNascimento)
-    //             : undefined,
-    //     };
-    // };
+    }, [query.id]);    
 
     // Formatando data para inginorar o fuso horário
     const dataFormatada = (dataBackEnd: any) => {
@@ -88,36 +76,27 @@ export const useMensalidadeForm = () => {
                 return;
             }
 
-            // Mapear dados do backend para o formato esperado pelo form
-    //         const mappedContatos =
-    //             response.data?.contatos?.map((c: Contato) => ({
-    //                 tipo: String(c.tipoId ?? c.tipo),
-    //                 contato: c.contato,
-    //             })) || [];
+            // Mapear dados do backend para o formato esperado pelo form   
 
-    //         const dataNascimentoDate = response.data?.dataNascimento
-    //             ? new Date(String(response.data.dataNascimento).replace(/-/g, "/"))
-    //             : undefined;
-
-    //         const formValues: MensalidadeFormSchema = {
-    //             nome: response.data?.nome ?? mensalidadeFormDefaultValues.nome,                
-    //             turno: response.data?.turno ?? mensalidadeFormDefaultValues.turno,                
-    //             responsavelId: String(response.data?.responsavelId ?? mensalidadeFormDefaultValues.responsavelId),
-    //             colegioId: String(response.data?.colegioId ?? mensalidadeFormDefaultValues.colegioId),                
-    //             dataNascimento: dataNascimentoDate ?? mensalidadeFormDefaultValues.dataNascimento,
-    //         };
-
-    //         reset(formValues);
-
-    //         console.log(watch("dataNascimento"));
-    //         console.log(response.data);
-    //     } catch (error) {
-    //         showToast("Erro ao carregar os dados!", "error");
-    //         console.log(error);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
+            const formValues: MensalidadeFormSchema = {
+                alunos: response.data.alunos ?? mensalidadeFormDefaultValues.alunos,
+                mes: response.data?.mes ?? mensalidadeFormDefaultValues.mes,  
+                ano: response.data?.ano ?? mensalidadeFormDefaultValues.ano, 
+                valorMensal: response.data?.valorMensal ?? mensalidadeFormDefaultValues.valorMensal,
+                Desconto: response.data?.valorDesconto ?? mensalidadeFormDefaultValues.valorDesconto,  
+                Juros: response.data?.valorJuros ?? mensalidadeFormDefaultValues.valorJuros,
+                dataPagamento: response.data?.dataPagamento ?? mensalidadeFormDefaultValues.dataPagamento,
+                vencimento: response.data?.vencimento ?? mensalidadeFormDefaultValues.vencimento                                               
+            };
+            reset(formValues);            
+            console.log(response.data);
+        } catch (error) {
+            showToast("Erro ao carregar os dados!", "error");
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     const salvar = async (data: MensalidadeFormSchema) => {
         setIsSubmitting(true);
@@ -158,4 +137,4 @@ export const useMensalidadeForm = () => {
             listColegio,
         },
     };
-};
+}
