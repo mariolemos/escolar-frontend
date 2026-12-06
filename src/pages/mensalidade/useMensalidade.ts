@@ -2,6 +2,7 @@ import useApiAluno, { IAlunoResponse } from "@/hooks/api/aluno/useApiAluno";
 import useApiMensalidade, {
   IMensalidadeResponse,
 } from "@/hooks/api/mensalidade/useApiMensalidade";
+import { apiGet, apiPut } from "@/services/api";
 import { formatToCurrency } from "@/utils/formatMoeda";
 import { Label } from "@mui/icons-material";
 import router from "next/router";
@@ -67,12 +68,10 @@ const useMensalidade = () => {
     });
   };
 
-  const abonar = (t: IMensalidadeResponse) => {
-    console.log("abonar", t);
-    router.push({
-      pathname: `/mensalidade/formMensalidade`,
-      query: { id: t.id },
-    });
+  const abonar = async (t: IMensalidadeResponse) => {
+    const response  = await apiGet(`/mensalidade/abonarMensalidade/${t.id}`)
+    buscarMensalidade();
+    console.log("abonar", t.id)
   };
 
   /**
@@ -93,6 +92,7 @@ const useMensalidade = () => {
     );
     console.log("status", t);
   };
+
   const ordenar: any = (resp: IMensalidadeResponse[]) => {
     return resp.sort((a, b) => a.vencimento.localeCompare(b.alunos));
   };

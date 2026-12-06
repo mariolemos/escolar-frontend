@@ -17,7 +17,7 @@ export interface IMensalidadeResponse {
     ano: string;
     valorDesconto: number;
     valorJuros: number; 
-    dataPagamento: Date       
+    dataPagamento: Date;           
 }
 
 export interface IMensalidadeRequest {
@@ -31,7 +31,7 @@ export interface IMensalidadeRequest {
     ano: string;
     valorDesconto: number;
     valorJuros: number;
-    dataPagamento: Date;  
+    dataPagamento: Date;     
 }
 
 export const useApiMensalidade = () => {

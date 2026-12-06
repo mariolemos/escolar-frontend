@@ -38,6 +38,12 @@ export type DataTableProps<T> = {
             checked: (t: T) => boolean;
             disabled?: (t: T) => boolean;
         }
+        btnArray?: [{            
+            onChange: (t: T) => void;
+            disabled?: (t: T) => boolean;
+            label: string;
+        }]
+        
     }
     containerProps?: React.ComponentProps<typeof TableContainer>;
 };

@@ -28,12 +28,17 @@ export default function Mensalidade() {
           }
         }
         action={{
-          pagar: {
-            onChange: (t: IMensalidadeResponse) => pagar(t),
+          btnArray: [
+            
+            {
+            onChange: (t: IMensalidadeResponse) => alert(t.id),            
+            label: "Pagar"
           },
-          abonar: {
-            onChange: (t: IMensalidadeResponse) => abonar(t),
-          },
+          {
+            onChange: (t: IMensalidadeResponse) => alert(t.situacao),            
+            label: "Abonar"
+          }
+        ],
           edit: {
             onChange: (t: IMensalidadeResponse) => edit(t),
           },
