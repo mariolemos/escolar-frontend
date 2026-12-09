@@ -41,7 +41,7 @@ export default function MensalidadeForm() {
             flexDirection: "column",
             alignContent: "center",
             bgcolor: "#05c2b846",
-            borderRadius: '1rem'
+            borderRadius: "1rem",
           }}
         >
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
@@ -64,7 +64,7 @@ export default function MensalidadeForm() {
               )}
             />
           </Box>
-          
+
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
               name="alunos"
@@ -81,9 +81,10 @@ export default function MensalidadeForm() {
                   label="Aluno"
                   fullWidth
                   focused={true}
+                  disabled
                 ></TextField>
               )}
-            />                                                                
+            />
           </Box>
 
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
@@ -104,7 +105,7 @@ export default function MensalidadeForm() {
                   focused={true}
                 ></TextField>
               )}
-            />                                                                
+            />
           </Box>
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
@@ -112,19 +113,20 @@ export default function MensalidadeForm() {
               control={control}
               render={({ field }) => (
                 <TextField
-                  {...field}
-                  value={formatToCurrency(field.value ?? "")}
-                  onChange={(e) => field.onChange(e.target.value)}
                   sx={{ width: "100%", display: "flex" }}
+                  {...field}
                   error={!!errors.valorMensal}
                   helperText={errors.valorMensal?.message}
-                  id="outlined-error"
+                  id="outlined-error-helper-text"
                   label="Valor Mensal"
                   fullWidth
                   focused={true}
+                  onChange={(v) => field.onChange(v)}
+                  value={formatToCurrency(field.value ?? "")}         
+          
                 ></TextField>
               )}
-            />                                                                
+            />
           </Box>
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
@@ -134,7 +136,7 @@ export default function MensalidadeForm() {
                 <TextField
                   {...field}
                   value={formatToCurrency(field.value ?? "")}
-                  onChange={(e) => field.onChange(e.target.value)}
+                  onChange={(v) => field.onChange(v)}
                   sx={{ width: "100%", display: "flex" }}
                   error={!!errors.valorDesconto}
                   helperText={errors.valorDesconto?.message}
@@ -144,37 +146,39 @@ export default function MensalidadeForm() {
                   focused={true}
                 ></TextField>
               )}
-            />                                                                
+            />
           </Box>
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
-              name="valorJuros"
+              name="jurosMora"
               control={control}
               render={({ field }) => (
                 <TextField
                   {...field}
                   value={formatToCurrency(field.value ?? "")}
-                  onChange={(e) => field.onChange(e.target.value)}
+                  onChange={(v) => field.onChange(v)}
                   sx={{ width: "100%", display: "flex" }}
-                  error={!!errors.valorJuros}
-                  helperText={errors.valorJuros?.message}
+                  error={!!errors.jurosMora}
+                  helperText={errors.jurosMora?.message}
                   id="outlined-error"
                   label="Valor Juros"
                   fullWidth
                   focused={true}
                 ></TextField>
               )}
-            />                                                                
+            />
           </Box>
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
               name="vencimento"
               control={control}
               render={({ field }) => (
-                <TextField
+                <DatePickerField
                   {...field}
                   value={field.value ?? ""}
-                  onChange={(e) => field.onChange(e.target.value)}
+                  onChange={(date: Date | null) =>
+                    field.onChange(date ?? undefined)
+                  }
                   sx={{ width: "100%", display: "flex" }}
                   error={!!errors.vencimento}
                   helperText={errors.vencimento?.message}
@@ -183,19 +187,21 @@ export default function MensalidadeForm() {
                   fullWidth
                   type="date"
                   focused={true}
-                ></TextField>
+                ></DatePickerField>
               )}
-            />                                                                
+            />
           </Box>
           <Box sx={{ width: "70%", m: 1, display: "flex" }}>
             <Controller
               name="dataPagamento"
               control={control}
               render={({ field }) => (
-                <TextField
+                <DatePickerField
                   {...field}
                   value={field.value ?? ""}
-                  onChange={(e) => field.onChange(e.target.value)}
+                  onChange={(date: Date | null) =>
+                    field.onChange(date ?? undefined)
+                  }
                   sx={{ width: "100%", display: "flex" }}
                   error={!!errors.dataPagamento}
                   helperText={errors.dataPagamento?.message}
@@ -204,11 +210,10 @@ export default function MensalidadeForm() {
                   fullWidth
                   type="date"
                   focused={true}
-                ></TextField>
+                ></DatePickerField>
               )}
-            />                                                                
+            />
           </Box>
-          
         </Box>
       </FormComponent>
     </>

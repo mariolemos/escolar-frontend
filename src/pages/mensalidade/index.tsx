@@ -31,11 +31,11 @@ export default function Mensalidade() {
           btnArray: [
             
             {
-            onChange: (t: IMensalidadeResponse) => alert(t.id),            
+            onChange: (t: IMensalidadeResponse) => pagar(t),            
             label: "Pagar"
           },
           {
-            onChange: (t: IMensalidadeResponse) => alert(t.situacao),            
+            onChange: (t: IMensalidadeResponse) => abonar(t),            
             label: "Abonar"
           }
         ],

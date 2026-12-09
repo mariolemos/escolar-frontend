@@ -51,7 +51,7 @@ export const useMensalidadeForm = () => {
     const { query } = useRouter();
     const [loading, setLoading] = useState<boolean>(false);
 
-    const { getById, create, update } = useApiMensalidade();
+    const { getById, create, update, pagar } = useApiMensalidade();
 
     useEffect(() => {
         if (query.id) {
@@ -82,11 +82,11 @@ export const useMensalidadeForm = () => {
                 alunos: response.data.alunos ?? mensalidadeFormDefaultValues.alunos,
                 mes: response.data?.mes ?? mensalidadeFormDefaultValues.mes,  
                 ano: response.data?.ano ?? mensalidadeFormDefaultValues.ano, 
-                valorMensal: response.data?.valorMensal ?? mensalidadeFormDefaultValues.valorMensal,
-                Desconto: response.data?.valorDesconto ?? mensalidadeFormDefaultValues.valorDesconto,  
-                Juros: response.data?.valorJuros ?? mensalidadeFormDefaultValues.valorJuros,
-                dataPagamento: response.data?.dataPagamento ?? mensalidadeFormDefaultValues.dataPagamento,
-                vencimento: response.data?.vencimento ?? mensalidadeFormDefaultValues.vencimento                                               
+                valorMensal: String (response.data?.valorMensal ?? mensalidadeFormDefaultValues.valorMensal),                
+                valorDesconto: String (response.data?.valorDesconto ?? mensalidadeFormDefaultValues.valorDesconto),  
+                jurosMora: String (response.data?.jurosMora ?? mensalidadeFormDefaultValues.jurosMora),
+                vencimento: response.data?.vencimento ?? mensalidadeFormDefaultValues.vencimento,
+                dataPagamento: response.data?.dataPagamento ?? mensalidadeFormDefaultValues.dataPagamento,                                                               
             };
             reset(formValues);            
             console.log(response.data);
@@ -102,8 +102,10 @@ export const useMensalidadeForm = () => {
         setIsSubmitting(true);
         try {
             let response;
-            if (query.id) {
+            if (query.id) {                                
                 response = await update(String(query.id), data);
+            } else if (data.dataPagamento)  {
+                response = await pagar(String(query.id), data);
             } else {
                 response = await create(data);
             }

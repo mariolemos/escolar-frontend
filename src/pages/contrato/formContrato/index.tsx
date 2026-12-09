@@ -120,7 +120,7 @@ export default function formContrato() {
                   fullWidth
                   focused={true}
                   onChange={(v) => field.onChange(v)}
-                  value={formatToCurrency(field.value)}
+                  value={formatToCurrency(field.value ?? "")}
                 />
               )}
             />

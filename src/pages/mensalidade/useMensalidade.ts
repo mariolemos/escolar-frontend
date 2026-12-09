@@ -69,7 +69,7 @@ const useMensalidade = () => {
   };
 
   const abonar = async (t: IMensalidadeResponse) => {
-    const response  = await apiGet(`/mensalidade/abonarMensalidade/${t.id}`)
+    const response  = await apiGet(`/mensalidades/abonarMensalidade/${t.id}`)
     buscarMensalidade();
     console.log("abonar", t.id)
   };

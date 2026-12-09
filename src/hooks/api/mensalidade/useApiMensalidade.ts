@@ -16,7 +16,7 @@ export interface IMensalidadeResponse {
     mes: string;
     ano: string;
     valorDesconto: number;
-    valorJuros: number; 
+    jurosMora: number; 
     dataPagamento: Date;           
 }
 
@@ -30,7 +30,7 @@ export interface IMensalidadeRequest {
     mes: string;
     ano: string;
     valorDesconto: number;
-    valorJuros: number;
+    jurosMora: number;
     dataPagamento: Date;     
 }
 
@@ -71,6 +71,14 @@ export const useApiMensalidade = () => {
         return res;
     };
 
+    const pagar = async (id: string, payload: IMensalidadeRequest): Promise<ApiResult<IMensalidadeResponse>> => {
+        const res = await apiPut<IMensalidadeResponse>(`${base}/pagarMensalidade/${id}`, payload);
+        if (res.success) showToast('Mensalidade atualizado com sucesso', 'success');
+        else handleErrorToast(res);
+        return res;
+    };
+
+
     const remove = async (id: string): Promise<ApiResult<IMensalidadeResponse>> => {
         const res = await apiDelete<IMensalidadeResponse>(`${base}/${id}`);
         if (res.success) showToast('Mensalidade removido com sucesso', 'success');
@@ -78,7 +86,7 @@ export const useApiMensalidade = () => {
         return res;
     };
 
-    return { list, getById, create, update, remove };
+    return { list, getById, create, update, remove, pagar };
 };
 
 export default useApiMensalidade;

@@ -1,4 +1,5 @@
 import useApiAluno, { IAlunoResponse } from "@/hooks/api/aluno/useApiAluno";
+import { apiPut } from "@/services/api";
 import router from "next/router";
 import { useEffect, useState } from "react";
 
@@ -48,20 +49,28 @@ const useAluno = () => {
    * @param t
    * Logica para ir na API fazer a ação de mudar o status, no exemplo estou apenas invertendo o valor de ativo para simular a mudança de status
    */
-  const status = (t: IAlunoResponse) => {
-    setListarAluno((prev) =>
-      prev.map((item) => {
-        if (item.id === t.id) {
-          return {
-            ...item,
-            ativo: !item.ativo,
-          };
-        }
-        return item;
-      }),
-    );
-    console.log("status", t);
-  };
+  // const status = (t: IAlunoResponse) => {
+  // //   setListarAluno((prev) =>
+  // //     prev.map((item) => {
+  // //       if (item.id === t.id) {
+  // //         return {
+  // //           ...item,
+  // //           ativo: !item.ativo,
+  // //         };
+  // //       }
+  // //       return item;
+  // //     }),
+  // //   );
+  // //   console.log("status", t);
+  // // };
+
+  const status = async (t: IAlunoResponse) => {
+      const respose = await apiPut(`/aluno/inativar/${t.id}`, null)
+      buscarAluno();
+      console.log("status", t.id);
+    };
+
+
   const ordenar: any = (resp: IAlunoResponse[]) => {
     return resp.sort((a, b) => a.nome.localeCompare(b.nome));
   };

@@ -13,7 +13,7 @@ export interface IContratoResponse {
   responsavelId: string;
   ativo: boolean;
   valorMensal: number;
-  diaPagamento: number
+  diaPagamento: number;
 }
 
 export interface IContratoRequest {
